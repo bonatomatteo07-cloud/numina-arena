@@ -7,6 +7,8 @@ self.addEventListener('fetch', e => {
   const rel = Object.keys(M).find(q => u.pathname.endsWith('/' + q));
   if (rel) { const kk = new URL(chiave(rel), self.registration.scope).href;
     e.respondWith(caches.open(D).then(k => k.match(kk).then(m => m || fetch(e.request).then(r => { if (r.ok) k.put(kk, r.clone()); return r; })))); return; }
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(P).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request)));
+  /* 21/12: la pagina si apre subito dalla copia salvata; intanto si scarica la versione nuova, che si usa dall'apertura successiva */
+  const nuova = fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(P).then(k => k.put(e.request, c)); } return r; });
+  e.respondWith(caches.match(e.request).then(m => { if (m) { e.waitUntil(nuova.catch(() => {})); return m; } return nuova; }));
 });
-// versione a63e72c630
+// versione be1b435810
