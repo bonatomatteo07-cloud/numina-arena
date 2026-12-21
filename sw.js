@@ -9,4 +9,4 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(D).then(k => k.match(kk).then(m => m || fetch(e.request).then(r => { if (r.ok) k.put(kk, r.clone()); return r; })))); return; }
   e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(P).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request)));
 });
-// versione 49d7247947
+// versione 22471678c8
