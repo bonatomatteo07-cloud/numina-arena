@@ -340,4 +340,10 @@ body.dlgon #end{justify-content:flex-start;padding-top:16vh}
 <script>(async()=>{const[js,buf]=await Promise.all([fetch('gioco.js').then(r=>r.text()),fetch('risorse.bin').then(r=>new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]);
 const v=new DataView(buf),hl=v.getUint32(0,true),idx=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl)));let o=4+hl;
 const U=idx.map(([m,l])=>{const u=URL.createObjectURL(new Blob([new Uint8Array(buf,o,l)],{type:m}));o+=l;return u});
-const s=document.createElement('script');s.textContent=js.replace(/@@R(\d+)@@/g,(_,i)=>U[i]);document.body.appendChild(s);})();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script></body></html>
+const s=document.createElement('script');s.textContent=js.replace(/@@R(\d+)@@/g,(_,i)=>U[i]);document.body.appendChild(s);})();</script><script>if('serviceWorker' in navigator){(()=>{const sw=navigator.serviceWorker,prima=!!sw.controller;let R=null,ora=0;
+addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{R=r}).catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&Date.now()-ora>60000){ora=Date.now();R.update().catch(()=>{})}});
+let fatto=false;sw.addEventListener('controllerchange',()=>{if(!prima||fatto)return;fatto=true;const b=document.createElement('button');b.id='aggiorna';b.textContent='Nuova versione: aggiorna';
+b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:9999;padding:11px 18px;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(#ffd35e,#e79a1c);color:#2a1700;font:700 14px system-ui;white-space:nowrap;box-shadow:0 4px 14px #000a;display:none';
+b.onclick=()=>{location.href=location.pathname};document.body.appendChild(b);setInterval(()=>{const m=document.getElementById('menu');b.style.display=m&&getComputedStyle(m).display!=='none'?'block':'none'},500)})})()}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script></body></html>
